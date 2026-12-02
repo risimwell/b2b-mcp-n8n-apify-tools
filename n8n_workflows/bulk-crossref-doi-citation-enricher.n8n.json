@@ -1,0 +1,63 @@
+{
+  "name": "Apify - Crossref DOI Citation & Academic Metadata Scraper",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-1",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/lHlMLHiX3AeyrHZJF/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_API_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"dois\": [\n    \"10.15760/etd.6294\"\n  ],\n  \"queries\": [],\n  \"mailto\": \"actor-user@example.com\",\n  \"includeReferences\": false,\n  \"maxItems\": 10\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "http-apify-run-1",
+      "name": "Crossref DOI Citation & Academic Metadata Scrape",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "Crossref DOI Citation & Academic Metadata Scrape",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "meta": {
+    "actorSlug": "bulk-crossref-doi-citation-enricher",
+    "cloudActorId": "lHlMLHiX3AeyrHZJF",
+    "pricingModel": "PAY_PER_EVENT"
+  }
+}

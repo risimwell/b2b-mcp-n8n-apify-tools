@@ -1,0 +1,63 @@
+{
+  "name": "Apify - GLEIF LEI Company Checker & Legal Entity Identifier Lookup",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-1",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/WwemKv7n7ARpOt54L/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_API_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"queries\": [\n    \"529900860J8S9X98C019\",\n    \"Apple Inc.\"\n  ],\n  \"maxItems\": 5,\n  \"includeOwnership\": true\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "http-apify-run-1",
+      "name": "GLEIF LEI Company Checker & Legal Entity Identif",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "GLEIF LEI Company Checker & Legal Entity Identif",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "meta": {
+    "actorSlug": "gleif-lei-company-checker",
+    "cloudActorId": "WwemKv7n7ARpOt54L",
+    "pricingModel": "PAY_PER_EVENT"
+  }
+}

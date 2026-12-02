@@ -1,0 +1,63 @@
+{
+  "name": "Apify - E-Commerce Product Price & Multi-Currency Scraper",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-1",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/6Fd3SNemF4vB46r10/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_API_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"startUrls\": [\n    \"https://www.shopify.com/pricing\"\n  ],\n  \"maxItems\": 5,\n  \"proxyConfiguration\": {\n    \"useApifyProxy\": true\n  },\n  \"waitForSelector\": \".price\",\n  \"extractVariants\": true\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "http-apify-run-1",
+      "name": "E-Commerce Product Price & Multi-Currency Scrape",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "E-Commerce Product Price & Multi-Currency Scrape",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "meta": {
+    "actorSlug": "bulk-rendered-dynamic-pricing-meta-extractor",
+    "cloudActorId": "6Fd3SNemF4vB46r10",
+    "pricingModel": "PAY_PER_EVENT"
+  }
+}

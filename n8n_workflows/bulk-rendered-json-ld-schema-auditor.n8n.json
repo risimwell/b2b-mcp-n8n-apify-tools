@@ -1,0 +1,63 @@
+{
+  "name": "Apify - JSON-LD Schema.org & OpenGraph SEO Validator",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-1",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/TOEEhPnNTaqc1izSS/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_API_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"startUrls\": [\n    \"https://schema.org\"\n  ],\n  \"maxItems\": 5,\n  \"waitUntil\": \"networkidle\",\n  \"extractOpenGraph\": true,\n  \"extractJsonLd\": true\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "http-apify-run-1",
+      "name": "JSON-LD Schema.org & OpenGraph SEO Validator",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "JSON-LD Schema.org & OpenGraph SEO Validator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "meta": {
+    "actorSlug": "bulk-rendered-json-ld-schema-auditor",
+    "cloudActorId": "TOEEhPnNTaqc1izSS",
+    "pricingModel": "PAY_PER_EVENT"
+  }
+}

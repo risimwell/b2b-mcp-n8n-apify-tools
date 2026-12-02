@@ -1,0 +1,63 @@
+{
+  "name": "Apify - CISA KEV Exploited Vulnerabilities Scraper — No Login",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-1",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/p0uCh2tFtU1h6xNnJ/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_API_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"feedUrl\": \"https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json\",\n  \"vendorFilter\": \"\",\n  \"cveIdFilter\": \"\",\n  \"minDateAdded\": \"\",\n  \"maxItems\": 100\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "http-apify-run-1",
+      "name": "CISA KEV Exploited Vulnerabilities Scraper — No ",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "CISA KEV Exploited Vulnerabilities Scraper — No ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "meta": {
+    "actorSlug": "cisa-kev-alert-streamer",
+    "cloudActorId": "p0uCh2tFtU1h6xNnJ",
+    "pricingModel": "PAY_PER_EVENT"
+  }
+}
