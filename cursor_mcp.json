@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "apify-b2b-tools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@apify/actors-mcp-server",
+        "--actors",
+        "risimwell/clinicaltrials-gov-study-results-scraper,risimwell/gleif-lei-company-checker,risimwell/federal-register-compliance-monitor,risimwell/bulk-crossref-doi-citation-enricher,risimwell/bulk-rendered-dynamic-pricing-meta-extractor,risimwell/bulk-rendered-robots-txt-sitemap-auditor,risimwell/bulk-rendered-api-endpoint-schema-auditor,risimwell/bulk-rendered-email-spf-dkim-dmarc-auditor,risimwell/bulk-rendered-broken-link-redirect-chain-auditor,risimwell/bulk-rendered-headless-cms-tech-detector,risimwell/bulk-rss-atom-multifeed-filter,risimwell/wordpress-plugin-vulnerability-audit"
+      ],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}
