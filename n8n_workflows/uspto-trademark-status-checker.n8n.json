@@ -1,0 +1,63 @@
+{
+  "name": "Apify - USPTO Trademark Status Checker — Official Registry Lookup",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-1",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/CGhalZj8eSBBXjJOe/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_API_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"serialNumbers\": [\n    \"88123456\",\n    \"90123456\"\n  ],\n  \"maxItems\": 10,\n  \"proxyConfiguration\": {\n    \"useApifyProxy\": true\n  }\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "http-apify-run-1",
+      "name": "USPTO Trademark Status Checker — Official Regist",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "USPTO Trademark Status Checker — Official Regist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "meta": {
+    "actorSlug": "uspto-trademark-status-checker",
+    "cloudActorId": "CGhalZj8eSBBXjJOe",
+    "pricingModel": "PAY_PER_EVENT"
+  }
+}

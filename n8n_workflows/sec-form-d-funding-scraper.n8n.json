@@ -1,0 +1,63 @@
+{
+  "name": "Apify - SEC Form D Funding Scraper — Startup & VC Financing",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-1",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/LydMTybGMg2785EQs/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_API_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"ciks\": [\n    \"0001326801\"\n  ],\n  \"startDate\": \"2024-01-01\",\n  \"maxItems\": 5,\n  \"includeExecutives\": true\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "http-apify-run-1",
+      "name": "SEC Form D Funding Scraper — Startup & VC Financ",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "SEC Form D Funding Scraper — Startup & VC Financ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "meta": {
+    "actorSlug": "sec-form-d-funding-scraper",
+    "cloudActorId": "LydMTybGMg2785EQs",
+    "pricingModel": "PAY_PER_EVENT"
+  }
+}

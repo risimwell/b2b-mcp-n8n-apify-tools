@@ -1,0 +1,63 @@
+{
+  "name": "Apify - USPTO Patent Assignment History Scraper",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-1",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/t6RVjN290fm3ahYJH/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_API_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"patentNumbers\": [\n    \"10123456\"\n  ],\n  \"query\": \"\",\n  \"maxItems\": 5,\n  \"proxyConfiguration\": {\n    \"useApifyProxy\": false\n  }\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "http-apify-run-1",
+      "name": "USPTO Patent Assignment History Scraper",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "USPTO Patent Assignment History Scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "meta": {
+    "actorSlug": "uspto-patent-assignment-history-scraper",
+    "cloudActorId": "t6RVjN290fm3ahYJH",
+    "pricingModel": "PAY_PER_EVENT"
+  }
+}
